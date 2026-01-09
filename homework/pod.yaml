@@ -1,0 +1,38 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: hands-on
+  name: hands-on
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hands-on
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: hands-on
+        eniveronment: prod
+        version: 1.0.0
+    spec:
+      containers:
+      - image: nginx:latest
+        name: nginx
+        resources: {}
+        env:
+        - name: DB_HOST
+          value: "192.168.0.1"
+        - name: DB_NAME
+          value: "foobar"
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            memory: "50Mi"
