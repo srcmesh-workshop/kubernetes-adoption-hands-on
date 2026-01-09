@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hands-on
+  name: hands-on
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hands-on
+  template:
+    metadata:
+      labels:
+        app: hands-on
+        environment: prod
+        version: 1.0.0
+    spec:
+      containers:
+      - image: nginx:latest
+        name: foobar
+        ports:
+        - containerPort: 80
+        env:
+        - name: DB_HOST
+          value: "192.168.0.1"
+        - name: DB_NAME
+          value: "foobar"
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
