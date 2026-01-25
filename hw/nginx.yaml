@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configmap-pod
+  labels:
+    version: "1"
+    app: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      volumeMounts:
+        - name: config-map
+          mountPath: /etc/nginx/conf.d
+  volumes:
+    - name: config-map
+      configMap:
+        name: nginx-conf
