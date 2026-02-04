@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        listen [::]:80;
+
+        access_log /var/log/nginx/reverse-access.log;
+        error_log /var/log/nginx/reverse-error.log;
+
+        location / {
+            proxy_pass https://google.com;
+        }
+    }
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-02-03T11:22:48Z"
+  name: nginxconf
+  namespace: user-5
+  resourceVersion: "29058"
+  uid: a3fe8909-8a92-45a5-b1a2-d5a4683b7c9d
